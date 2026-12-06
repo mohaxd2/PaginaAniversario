@@ -1,0 +1,18 @@
+Carpeta para las fotos de vuestro aniversario.
+
+Cómo añadir vuestras fotos fácilmente:
+1. Guarda tus fotos aquí con los nombres:
+   - foto0.jpg (el día que le pediste ser tu novia)
+   - foto1.jpg
+   - foto2.jpg
+   - foto3.jpg
+   - foto4.jpg
+   - foto5.jpg
+   - foto6.jpg
+   - regalo.jpg (foto del regalo que le hiciste)
+   (O con el nombre que quieras si actualizas el campo "imagen" en script.js)
+   Nota: También funcionan extensiones .jpeg, .png o .webp automáticamente.
+   Si Windows oculta las extensiones de archivo, basta con llamar al archivo "foto2", "foto3", etc.
+
+2. Para cambiar los textos de las cartas, los títulos o añadir más fotos/cartas:
+   Abre el archivo "script.js" y edita la sección "CONFIGURACIÓN" al principio del archivo.

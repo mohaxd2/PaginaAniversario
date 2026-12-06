@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>08 · 12 · 2025 — Nuestro Aniversario</title>
+  <meta name="description" content="Nuestra historia, recuerdos y cartas interactivas — 08 de diciembre de 2025." />
+
+  <!-- Tipografías románticas y editoriales -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Lienzo sutil para pétalos flotantes -->
+  <canvas id="petals-canvas" aria-hidden="true"></canvas>
+
+  <!-- Barra de progreso de lectura superior -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Navegación minimalista flotante -->
+  <header class="top-nav" id="top-nav">
+    <a href="#inicio" class="top-nav__brand">08 · 12 · 2025</a>
+    <nav class="top-nav__links" aria-label="Secciones">
+      <a href="#historia">Historia</a>
+      <a href="#galeria">Fotos</a>
+      <a href="#cartas">Cartas</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO PRINCIPAL CON LA FECHA EN GRANDE -->
+    <section class="hero" id="inicio">
+      <div class="hero__glow hero__glow--left" aria-hidden="true"></div>
+      <div class="hero__glow hero__glow--right" aria-hidden="true"></div>
+
+      <div class="hero__content">
+        <p class="hero__eyebrow reveal-on-load">Nuestro Aniversario</p>
+
+        <h1 class="hero__date reveal-on-load" aria-label="8 de diciembre de 2025">
+          <span class="hero__date-num">08</span>
+          <span class="hero__date-sep" aria-hidden="true">·</span>
+          <span class="hero__date-num">12</span>
+          <span class="hero__date-sep" aria-hidden="true">·</span>
+          <span class="hero__date-num">2025</span>
+        </h1>
+
+        <p class="hero__subtitle reveal-on-load">
+          8 de diciembre de 2025
+        </p>
+
+        <div class="hero__ornament reveal-on-load" aria-hidden="true">
+          <span></span>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          <span></span>
+        </div>
+
+        <p class="hero__intro reveal-on-load">
+          He preparado este detallito solo para ti mi amor, espero que te guste
+        </p>
+
+        <!-- Contador dinámico desde el 08/12/2025 -->
+        <div class="counter-pill reveal-on-load" id="days-counter">
+          <span class="counter-pill__dot" aria-hidden="true"></span>
+          <span id="counter-text">Calculando nuestra historia...</span>
+        </div>
+
+        <a href="#historia" class="scroll-cue reveal-on-load">
+          <span>Desliza para descubrir</span>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 5v14M5 12l7 7 7-7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- LÍNEA DEL TIEMPO / HISTORIA CON FOTOS Y CARTAS INTERCALADAS AL HACER SCROLL -->
+    <section class="story-section" id="historia">
+      <div class="section-header scroll-reveal">
+        <span class="section-tag">Capítulo a capítulo</span>
+        <h2 class="section-title">Un paseo por lo nuestro</h2>
+        <p class="section-desc">
+          Según vas bajando, aparecen recuerdos en fotos y sobres sellados.
+          Haz clic en cualquier carta para abrirla y leer lo que hay dentro.
+        </p>
+      </div>
+
+      <div class="timeline" id="timeline-container">
+        <div class="timeline__line" aria-hidden="true"></div>
+        <!-- Se genera dinámicamente desde script.js -->
+      </div>
+    </section>
+
+    <!-- GALERÍA DE POLAROIDS -->
+    <section class="gallery-section" id="galeria">
+      <div class="section-header scroll-reveal">
+        <span class="section-tag">Nuestras fotos</span>
+        <h2 class="section-title">Instantes que guardo conmigo</h2>
+        <p class="section-desc">
+          Algunas de las fotos favoritas tuyas y juntos.
+        </p>
+      </div>
+
+      <div class="polaroid-grid" id="gallery-container">
+        <!-- Se genera dinámicamente desde script.js -->
+      </div>
+    </section>
+
+    <!-- RINCÓN DE CARTAS INTERACTIVAS -->
+    <section class="letters-section" id="cartas">
+      <div class="section-header scroll-reveal">
+        <span class="section-tag">Para leer despacio</span>
+        <h2 class="section-title">Cartas escritas por mí</h2>
+        <p class="section-desc">
+          Toca un sobre para romper el sello rosa y ver el mensaje aparecer palabra a palabra.
+        </p>
+      </div>
+
+      <div class="letters-grid" id="letters-container">
+        <!-- Se genera dinámicamente desde script.js -->
+      </div>
+    </section>
+
+    <!-- CIERRE ROMÁNTICO -->
+    <section class="finale-section">
+      <div class="finale-card scroll-reveal">
+        <p class="finale-card__date">08 · 12 · 2025 — ∞</p>
+        <h2 class="finale-card__title">Gracias por hacer cada día especial</h2>
+        <p class="finale-card__text">
+          Esto es solo el principio de todo lo que nos queda por vivir, reír y recordar juntos.
+        </p>
+        <button type="button" class="btn-rose" id="celebrate-btn">
+          <span>Enviar lluvia de pétalos</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Hecho con mucho cariño para nuestro aniversario · 08/12/2025</p>
+  </footer>
+
+  <!-- MODAL / VISOR ANIMADO DE CARTA ABIERTA -->
+  <div class="modal-backdrop" id="letter-modal" role="dialog" aria-modal="true" aria-labelledby="modal-letter-title" hidden>
+    <div class="letter-paper">
+      <button type="button" class="modal-close" id="close-letter-modal" aria-label="Cerrar carta">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <div class="letter-paper__header">
+        <span class="letter-paper__tag" id="modal-letter-tag">Carta</span>
+        <h3 class="letter-paper__title" id="modal-letter-title"></h3>
+        <div class="letter-paper__divider" aria-hidden="true"></div>
+      </div>
+
+      <div class="letter-paper__body" id="modal-letter-body"></div>
+
+      <div class="letter-paper__footer">
+        <p class="letter-paper__signature" id="modal-letter-signature"></p>
+        <button type="button" class="btn-subtle" id="reveal-all-btn">Mostrar texto completo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL / LIGHTBOX DE FOTO -->
+  <div class="modal-backdrop" id="photo-modal" role="dialog" aria-modal="true" aria-labelledby="modal-photo-caption" hidden>
+    <div class="photo-lightbox">
+      <button type="button" class="modal-close modal-close--light" id="close-photo-modal" aria-label="Cerrar foto">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <div class="photo-lightbox__frame" id="modal-photo-frame"></div>
+      <div class="photo-lightbox__info">
+        <span class="photo-lightbox__date" id="modal-photo-date"></span>
+        <p class="photo-lightbox__caption" id="modal-photo-caption"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
